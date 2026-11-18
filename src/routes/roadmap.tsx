@@ -49,10 +49,6 @@ const GROUPS: { name: string; note: string; items: Item[] }[] = [
     note: 'Decided, not started.',
     items: [
       {
-        title: 'Your language',
-        text: 'Lumen in other languages, with a language setting of its own. First drafts for the most asked-for languages, then fixes from native speakers on Weblate.',
-      },
-      {
         title: 'Spoken in Videos',
         text: 'Search what people say in your videos. A more accurate speech model also makes better subtitles.',
       },
@@ -76,10 +72,8 @@ const GROUPS: { name: string; note: string; items: Item[] }[] = [
     items: [
       { title: 'Memories', text: 'Looking back at a day, a trip or a year.' },
       { title: 'Duplicates', text: 'Find duplicate photos and similar shots, and clean them up.' },
-      { title: 'Basic editor', text: 'Crop, straighten and flip, saved as a copy or over the original.' },
       { title: 'Widget', text: 'A photo frame on your home screen with a photo from an album you choose.' },
       { title: 'App shortcuts', text: 'Long-press the icon to go straight to Search, Videos or Favorites.' },
-      { title: 'Material 3 Expressive', text: 'An optional Android-style look, next to the current one.' },
       { title: 'Hindi and Telugu', text: 'Better search and text reading for Indian languages.' },
     ],
   },
@@ -100,6 +94,12 @@ const SHIPPED = [
   "Android's text selection in Live Text",
   "Filters on a person's page",
   'Cutout: lift people and objects out of a photo',
+  'Photo editor and video editor',
+  'Material 3 Expressive, as a second look',
+  'Cutout on the NPU',
+  'JPEG XL photos',
+  'Ten app icons to choose from',
+  'Simplified Chinese, French and Spanish, translated on Weblate',
 ]
 
 function Roadmap() {

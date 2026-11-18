@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { seo } from '../seo'
-import { Streak } from '../components/flare'
+import { Horizon } from '../components/horizon'
 import { Phone } from '../components/phone'
 import { useReveal } from '../components/reveal'
 import { ObtainiumBadge } from '../components/obtainium'
@@ -88,7 +88,7 @@ function Hero() {
           <Phone video="/media/library.mp4" poster="/media/library.jpg" label="Lumen's photo library, scrolling" />
         </div>
       </div>
-      <Streak className="hero__streak" />
+      <Horizon />
     </section>
   )
 }
@@ -240,7 +240,10 @@ const MORE = [
   { title: 'Hidden and encrypted', text: 'Keep private photos behind a lock, encrypted on your storage.' },
   { title: 'Indexes while you sleep', text: 'Pick overnight hours, and Lumen does its work while the phone is idle.' },
   { title: 'New photos, at once', text: 'A new photo or screenshot is in the grid as soon as it is saved.' },
-  { title: 'Liquid Glass', text: 'Glass buttons and bars that bend the photo behind them. Turn it off any time.' },
+  { title: 'Two looks', text: "Lumen's own look with Liquid Glass, or Material 3 Expressive with colours from your wallpaper." },
+  { title: 'Photo and video editor', text: 'Crop, straighten, adjust light and colour, add a filter. Trim, turn or mute a video. Your original is kept.' },
+  { title: 'JPEG XL', text: 'JPEG XL photos open like any other, and search, faces, text and Cutout read them too.' },
+  { title: 'Ten app icons', text: 'First Light in six colours, Bloom in four. Pick the one that suits your home screen.' },
 ]
 
 function More() {
@@ -402,7 +405,7 @@ function GetIt() {
           </div>
         </div>
       </div>
-      <Streak className="get__streak" />
+      <Horizon />
     </section>
   )
 }

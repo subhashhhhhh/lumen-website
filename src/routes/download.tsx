@@ -19,8 +19,9 @@ export const Route = createFileRoute('/download')({
 
 const ABI_INFO: Record<string, string> = {
   'arm64-v8a': 'Almost every phone from the last eight years. Pick this one if you are not sure.',
+  // Releases up to 0.4.2 also had these two.
   'armeabi-v7a': 'Older phones with a 32-bit processor.',
-  x86_64: 'Emulators and Chromebooks. Subtitles do not work on this version.',
+  x86_64: 'Emulators, Waydroid and Chromebooks. Subtitles do not work on this version.',
   universal: 'All of the above in one larger file.',
 }
 

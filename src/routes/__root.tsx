@@ -8,7 +8,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-      { name: 'theme-color', content: '#1b2644' },
+      { name: 'theme-color', content: '#14153a' },
       // Each page sets its own title and preview card (src/seo.ts).
       { property: 'og:site_name', content: 'Lumen' },
       { property: 'og:type', content: 'website' },
