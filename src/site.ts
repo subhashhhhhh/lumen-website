@@ -1,5 +1,6 @@
 export const GITHUB_URL = 'https://github.com/subhashhhhhh/Lumen'
 export const DOWNLOAD_URL = `${GITHUB_URL}/releases/latest`
+export const DISCORD_URL = 'https://discord.gg/peT62dhsNy'
 
 /**
  * Adds Lumen to Obtainium with its settings filled in: the APK matching the phone's processor
