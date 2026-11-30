@@ -5,7 +5,7 @@ export default createServerEntry({
   fetch(request) {
     const path = new URL(request.url).pathname
     if (path.startsWith('/media/')) return serveMedia(request)
-    if (path.startsWith('/fdroid/')) return serveFdroid(request, path)
+    if (path === '/fdroid' || path.startsWith('/fdroid/')) return serveFdroid(request, path)
     return handler.fetch(request)
   },
 })
@@ -60,6 +60,7 @@ function serveFdroid(request: Request, path: string): Promise<Response> | Respon
     return Response.redirect(`https://github.com/subhashhhhhh/Lumen/releases/download/v${version}/${name}`, 302)
   }
   if (path.endsWith('.apk')) return new Response('Not found', { status: 404 })
+  if (path === '/fdroid' || path === '/fdroid/') return Response.redirect(new URL('/download#fdroid', request.url).toString(), 302)
   return env.ASSETS.fetch(request)
 }
 

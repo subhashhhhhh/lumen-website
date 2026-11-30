@@ -330,7 +330,7 @@ const FAQ: [string, React.ReactNode][] = [
   [
     'Is it on F-Droid or Google Play?',
     <>
-      Not yet. Lumen is on GitHub today, and it updates itself. F-Droid and IzzyOnDroid come first, then Google Play.
+      Not in their main stores yet, but Lumen has <a className="inline-link" href="/download#fdroid">its own F-Droid repo</a>, and it updates itself from GitHub. F-Droid's main store and IzzyOnDroid come first, then Google Play.
       See the <a className="inline-link" href="/roadmap/">roadmap</a>.
     </>,
   ],

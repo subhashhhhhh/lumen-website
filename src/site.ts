@@ -16,3 +16,9 @@ const obtainiumConfig = {
   additionalSettings: JSON.stringify({ autoApkFilterByArch: true }),
 }
 export const OBTAINIUM_URL = `obtainium://app/${encodeURIComponent(JSON.stringify(obtainiumConfig))}`
+
+/** Lumen's own F-Droid repo (fdroid/publish.sh) and the fingerprint of the key that signs its index. */
+export const FDROID_REPO = 'https://lumen-photos.app/fdroid/repo'
+export const FDROID_FINGERPRINT = '82E180C3FC21FF6AF4B004CB492EAF9BA1661000B0325D794C42584058B8D729'
+/** Opens "add repository" in F-Droid, Droid-ify and Neo Store. */
+export const FDROID_ADD_URL = `fdroidrepos://lumen-photos.app/fdroid/repo?fingerprint=${FDROID_FINGERPRINT}`

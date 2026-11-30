@@ -32,7 +32,7 @@ const GROUPS: { name: string; note: string; items: Item[] }[] = [
       },
       {
         title: 'F-Droid and IzzyOnDroid',
-        text: 'Lumen in the app stores that degoogled phones use, with reproducible builds.',
+        text: 'Lumen in the main stores that degoogled phones use, with reproducible builds. Until then, Lumen has its own F-Droid repo.',
       },
       {
         title: 'Lumen AI 1.0',

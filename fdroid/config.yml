@@ -1,0 +1,19 @@
+---
+# Lumen's own F-Droid repo: https://lumen-photos.app/fdroid/repo
+# The index is signed here; the APKs are the GitHub release files (same release key) and the
+# website redirects /fdroid/repo/*.apk to them, so only the index is deployed.
+sdk_path: $ANDROID_HOME
+repo_url: https://lumen-photos.app/fdroid/repo
+repo_name: Lumen
+repo_icon: icon.png
+repo_description: >-
+  Lumen's own repo: a private, local-first photo gallery for Android with on-device search,
+  faces and text. Same APKs and signing key as the GitHub releases.
+# Every APK in repo/ stays listed: publish.sh keeps the newest releases there and no others.
+archive_older: 0
+repo_keyalias: lumen-fdroid
+keystore: ${FDROID_KEYSTORE}
+keystorepass: {env: FDROID_KEY_PASS}
+keypass: {env: FDROID_KEY_PASS}
+keydname: CN=Lumen F-Droid repo, O=Lumen
+make_current_version_link: false

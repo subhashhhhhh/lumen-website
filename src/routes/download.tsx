@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { seo } from '../seo'
 import { PageHeader } from '../components/page'
 import { CERT_SHA256, formatDate, formatSize, getLatestRelease } from '../releases'
-import { GITHUB_URL, OBTAINIUM_URL } from '../site'
+import { FDROID_ADD_URL, FDROID_FINGERPRINT, FDROID_REPO, GITHUB_URL, OBTAINIUM_URL } from '../site'
 
 export const Route = createFileRoute('/download')({
   loader: () => getLatestRelease(),
@@ -90,12 +90,37 @@ function Download() {
             instead (or add <code>{GITHUB_URL.replace('https://', '')}</code> in it by hand).
           </p>
           <p className="body">
-            F-Droid, IzzyOnDroid and Google Play are on the <a className="inline-link" href="/roadmap/">roadmap</a>.
+            F-Droid's main store, IzzyOnDroid and Google Play are on the <a className="inline-link" href="/roadmap/">roadmap</a>.
           </p>
         </div>
       </section>
 
-      <section className="band band--tight">
+      <section className="band band--tight" id="fdroid">
+        <div className="wrap doc">
+          <h2 className="h2">Lumen's F-Droid repo</h2>
+          <p className="body">
+            Lumen has its own F-Droid repo. Add it in F-Droid, Droid-ify or Neo Store, and Lumen updates with your other
+            apps. The APKs are the same files as on this page, with the same signature, so you can change from one to the
+            other without uninstalling Lumen.
+          </p>
+          <div className="fdroid">
+            <img className="fdroid__qr" src="/fdroid/qr.svg" alt="QR code that adds Lumen's F-Droid repo" width={180} height={180} />
+            <div>
+              <p className="body">On your phone, tap the button. On a computer, scan the code with your F-Droid app.</p>
+              <a className="button" href={FDROID_ADD_URL} data-umami-event="fdroid-add">
+                Add the repo
+              </a>
+            </div>
+          </div>
+          <p className="body">To add it by hand, use this address and fingerprint:</p>
+          <pre className="code">{FDROID_REPO}{'\n'}{FDROID_FINGERPRINT}</pre>
+          <p className="body">
+            Betas are in the repo too. Your app shows them only if you turn on beta or unstable updates in its settings.
+          </p>
+        </div>
+      </section>
+
+      <section className="band band--deep band--tight">
         <div className="wrap doc">
           <h2 className="h2">Check that it is really Lumen</h2>
           <p className="body">

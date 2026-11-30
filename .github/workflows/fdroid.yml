@@ -1,0 +1,78 @@
+# Keeps Lumen's F-Droid repo (lumen-photos.app/fdroid/repo) in step with the GitHub releases.
+# Every hour it compares the newest releases with the APKs the index lists; when they differ it
+# rebuilds and signs the index (fdroid/publish.sh) and pushes it, and the push deploys the site.
+# Run it by hand after changing the store listing (lumen/fastlane) or fdroid/metadata.
+#
+# Secrets: FDROID_KEYSTORE_B64 (base64 of lumen-fdroid-repo.p12) and FDROID_KEY_PASS.
+name: F-Droid repo
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even if the releases haven't changed
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fdroid
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KEEP: 3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Anything new?
+        id: check
+        run: |
+          wanted=$(gh api 'repos/subhashhhhhh/Lumen/releases?per_page=20' \
+            -q "[.[] | select(.draft | not)] | .[:$KEEP] | [.[].assets[].name | select(endswith(\".apk\"))] | sort | join(\" \")")
+          listed=$(python3 -c 'import json; d = json.load(open("public/fdroid/repo/index-v2.json")); print(" ".join(sorted(v["file"]["name"].lstrip("/") for p in d["packages"].values() for v in p["versions"].values())))')
+          echo "Releases: $wanted"
+          echo "Listed:   $listed"
+          if [ "$wanted" != "$listed" ] || [ "${{ inputs.force }}" = "true" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.run == 'true'
+        with:
+          repository: subhashhhhhh/Lumen
+          path: lumen
+          sparse-checkout: fastlane
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Build and sign the index
+        if: steps.check.outputs.run == 'true'
+        env:
+          FDROID_KEY_PASS: ${{ secrets.FDROID_KEY_PASS }}
+          LUMEN_DIR: ${{ github.workspace }}/lumen
+        run: |
+          pip install --quiet fdroidserver==2.4.6
+          echo "${{ secrets.FDROID_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/repo.p12"
+          export FDROID_KEYSTORE="$RUNNER_TEMP/repo.p12"
+          chmod 600 fdroid/config.yml
+          ./fdroid/publish.sh
+          rm -f "$RUNNER_TEMP/repo.p12"
+
+      - name: Push
+        if: steps.check.outputs.run == 'true'
+        run: |
+          git add public/fdroid
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "F-Droid repo: $(ls fdroid/repo/*.apk | xargs -n1 basename | sed -E 's/^Lumen-(.*)-(arm64-v8a|x86_64)\.apk$/\1/' | sort -uV | tr '\n' ' ')"
+          git push
