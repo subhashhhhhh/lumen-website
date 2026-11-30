@@ -46,7 +46,8 @@ function Download() {
       />
 
       <section className="band band--tight">
-        <div className="wrap">
+        <div className="wrap dl-split">
+          <div>
           <div className="dl-main">
             <div>
               <h2 className="h2">{main.abi}</h2>
@@ -69,6 +70,27 @@ function Download() {
               </div>
             ))}
           </div>
+          </div>
+
+          <aside className="dl-fdroid" id="fdroid">
+            <h2 className="h2">Or through F-Droid</h2>
+            <p className="body">
+              Add Lumen's own repo to F-Droid, Droid-ify or Neo Store, and Lumen updates with your other apps. Same APKs,
+              same signature: change from one to the other without uninstalling.
+            </p>
+            <div className="fdroid">
+              <img className="fdroid__qr" src="/fdroid/qr.svg" alt="QR code that adds Lumen's F-Droid repo" width={140} height={140} />
+              <div>
+                <p className="body">On your phone, tap the button. On a computer, scan the code with your F-Droid app.</p>
+                <a className="button" href={FDROID_ADD_URL} data-umami-event="fdroid-add" data-umami-event-place="download">
+                  Add the repo
+                </a>
+              </div>
+            </div>
+            <p className="body body--small">Or add it by hand:</p>
+            <pre className="code">{FDROID_REPO}{'\n'}{FDROID_FINGERPRINT}</pre>
+            <p className="body body--small">Betas are in the repo too, shown only if you turn on beta updates in the app.</p>
+          </aside>
         </div>
       </section>
 
@@ -91,31 +113,6 @@ function Download() {
           </p>
           <p className="body">
             F-Droid's main store, IzzyOnDroid and Google Play are on the <a className="inline-link" href="/roadmap/">roadmap</a>.
-          </p>
-        </div>
-      </section>
-
-      <section className="band band--tight" id="fdroid">
-        <div className="wrap doc">
-          <h2 className="h2">Lumen's F-Droid repo</h2>
-          <p className="body">
-            Lumen has its own F-Droid repo. Add it in F-Droid, Droid-ify or Neo Store, and Lumen updates with your other
-            apps. The APKs are the same files as on this page, with the same signature, so you can change from one to the
-            other without uninstalling Lumen.
-          </p>
-          <div className="fdroid">
-            <img className="fdroid__qr" src="/fdroid/qr.svg" alt="QR code that adds Lumen's F-Droid repo" width={180} height={180} />
-            <div>
-              <p className="body">On your phone, tap the button. On a computer, scan the code with your F-Droid app.</p>
-              <a className="button" href={FDROID_ADD_URL} data-umami-event="fdroid-add">
-                Add the repo
-              </a>
-            </div>
-          </div>
-          <p className="body">To add it by hand, use this address and fingerprint:</p>
-          <pre className="code">{FDROID_REPO}{'\n'}{FDROID_FINGERPRINT}</pre>
-          <p className="body">
-            Betas are in the repo too. Your app shows them only if you turn on beta or unstable updates in its settings.
           </p>
         </div>
       </section>

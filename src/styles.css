@@ -255,6 +255,16 @@ em { font-style: normal; }
 .dl-row__abi { margin: 0; font-family: var(--sans); font-size: 15px; }
 .dl-row__info { margin: 4px 0 0; font-size: 15px; color: var(--ink-3); }
 .dl-row .button { height: 40px; font-size: 14px; font-family: var(--sans); }
+.dl-split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.dl-fdroid { padding: 32px; border: 1px solid var(--ring); border-radius: 22px; scroll-margin-top: 96px; }
+.dl-fdroid .h2 { font-family: var(--sans); font-size: 22px; letter-spacing: 0; color: var(--warm); }
+.dl-fdroid .body { margin-top: 8px; }
+.dl-fdroid .fdroid { gap: 20px; margin-top: 20px; }
+.dl-fdroid .fdroid > div { flex-basis: 160px; }
+.dl-fdroid .fdroid__qr { width: 140px; height: 140px; }
+.dl-fdroid .fdroid .button { margin-top: 12px; }
+.dl-fdroid .code { margin-top: 8px; font-size: 12px; }
+@media (max-width: 900px) { .dl-split { grid-template-columns: 1fr; } }
 .fdroid { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 24px; }
 .fdroid > div { flex: 1 1 240px; }
 .fdroid > div .body { margin-top: 0; }
