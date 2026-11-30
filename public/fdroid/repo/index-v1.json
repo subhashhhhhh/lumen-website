@@ -1,0 +1,486 @@
+{
+  "repo": {
+    "timestamp": 1796013246000,
+    "version": 20002,
+    "name": "Lumen",
+    "icon": "icon.png",
+    "address": "https://lumen-photos.app/fdroid/repo",
+    "description": "Lumen's own repo: a private, local-first photo gallery for Android with on-device search, faces and text. Same APKs and signing key as the GitHub releases."
+  },
+  "requests": {
+    "install": [],
+    "uninstall": []
+  },
+  "apps": [
+    {
+      "antiFeatures": [
+        "NonFreeComp"
+      ],
+      "authorName": "Subhash Gottumukkala",
+      "categories": [
+        "Gallery",
+        "Multimedia"
+      ],
+      "changelog": "https://github.com/subhashhhhhh/Lumen/releases",
+      "suggestedVersionCode": "15",
+      "issueTracker": "https://github.com/subhashhhhhh/Lumen/issues",
+      "license": "Apache-2.0",
+      "sourceCode": "https://github.com/subhashhhhhh/Lumen",
+      "translation": "https://hosted.weblate.org/projects/lumen/",
+      "webSite": "https://lumen-photos.app",
+      "added": 1796013157000,
+      "packageName": "com.subhashh.lumen",
+      "lastUpdated": 1796013159000,
+      "localized": {
+        "en-US": {
+          "description": "Lumen is a photo gallery for Android. It finds a photo from a description, reads the text in your photos, puts the photos of each person together, and cuts a person out of a photo. Lumen does all of this work on your phone. Your photos, your faces and your index never leave it.\n\n<b>Smart features, on your phone</b>\n<ul>\n<li>Search by description: \"cat on a sofa\", \"receipt\", \"beach at sunset\".</li>\n<li>Search by the words in photos and videos, and select and copy text in a photo (Live Text).</li>\n<li>People: the photos of each person together. Name, merge and hide people.</li>\n<li>Subtitles for the speech in your videos.</li>\n<li>Cutout: touch and hold a person or an object to copy, share or save it.</li>\n</ul>\n\n<b>A full gallery</b>\n<ul>\n<li>Your folders as albums, Favorites, Recently Deleted and Hidden, with optional encryption.</li>\n<li>Photo editor (crop, straighten, light, filters) and video editor (trim, turn, mute).</li>\n<li>JPEG XL, AVIF, HEIC and Ultra HDR photos.</li>\n<li>Backup of Lumen's data and your photos to a folder, WebDAV, S3, SFTP or SMB, with optional encryption.</li>\n<li>Layouts for tablets, foldables and desktop mode, and keyboard shortcuts.</li>\n<li>Two looks: iOS-style Liquid Glass and Material 3 Expressive.</li>\n</ul>\n\n<b>Private</b>\n<ul>\n<li>No account, no Google Play services, no cloud.</li>\n<li>No advertisements, no analytics and no tracking.</li>\n<li>After you download the models one time, the smart features work without the internet.</li>\n</ul>\n\n<b>What Lumen connects to</b>\nHugging Face, one time, to download the models you turn on (pinned versions, SHA-256 checked). OpenFreeMap for map tiles, only if you turn on maps. GitHub for Software Update, which you can turn off. Each one is under your control in Settings.\n\n<b>About the Qualcomm libraries</b>\nOn Snapdragon phones Lumen runs its models on the NPU. For this, the APK includes Qualcomm's runtime libraries, which are not open source. On other phones they are never loaded, and the models run on the GPU or the CPU.\n\nLumen is free and open source (Apache 2.0). Translations are on Weblate, and you can talk to us on Discord: https://discord.gg/peT62dhsNy\n",
+          "icon": "icon_ofkyt5sJUWoO0GaYdJVaUbez7a0DPF9nIuFuodFe8co=.png",
+          "name": "Lumen",
+          "phoneScreenshots": [
+            "1.jpg",
+            "2.jpg",
+            "3.jpg",
+            "4.jpg",
+            "5.jpg",
+            "6.jpg"
+          ],
+          "summary": "A private photo gallery with on-device search, faces and text",
+          "whatsNew": "Beta. New: Lumen Backup (a folder, WebDAV, S3, SFTP or SMB, with optional encryption), layouts for tablets, foldables and desktop mode, keyboard shortcuts, and an Update Channel setting. Full notes: https://github.com/subhashhhhhh/Lumen/releases/tag/v0.6.0-beta1\n"
+        }
+      },
+      "suggestedVersionName": "0.5.1"
+    }
+  ],
+  "packages": {
+    "com.subhashh.lumen": [
+      {
+        "added": 1796013158000,
+        "apkName": "Lumen-0.6.0-beta1-arm64-v8a.apk",
+        "hash": "65be1f4eb6f1ce2268e9ec5dcc2776f2637d7ebd188b0971762e3a9e26026af3",
+        "hashType": "sha256",
+        "minSdkVersion": 30,
+        "nativecode": [
+          "arm64-v8a"
+        ],
+        "packageName": "com.subhashh.lumen",
+        "sig": "d7c4d8e74c967038c10e587947c51154",
+        "signer": "442f3c6c65e3c125a149bb8572605fdf96617fb25d4aea01f5185bbbbd38abbc",
+        "size": 73648235,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.READ_MEDIA_IMAGES",
+            null
+          ],
+          [
+            "android.permission.READ_MEDIA_VIDEO",
+            null
+          ],
+          [
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            null
+          ],
+          [
+            "android.permission.MANAGE_MEDIA",
+            null
+          ],
+          [
+            "android.permission.SET_WALLPAPER",
+            null
+          ],
+          [
+            "android.permission.USE_BIOMETRIC",
+            null
+          ],
+          [
+            "android.permission.ACCESS_MEDIA_LOCATION",
+            null
+          ],
+          [
+            "android.permission.MANAGE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.REQUEST_INSTALL_PACKAGES",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.SCHEDULE_EXACT_ALARM",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            null
+          ],
+          [
+            "android.permission.RUN_USER_INITIATED_JOBS",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING",
+            null
+          ],
+          [
+            "com.subhashh.lumen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 16,
+        "versionName": "0.6.0-beta1"
+      },
+      {
+        "added": 1796013159000,
+        "apkName": "Lumen-0.6.0-beta1-x86_64.apk",
+        "hash": "b128ed8461272c3f847c2c1353cc08f096ac475c2c3c55b64cda5c6e35e54b85",
+        "hashType": "sha256",
+        "minSdkVersion": 30,
+        "nativecode": [
+          "x86_64"
+        ],
+        "packageName": "com.subhashh.lumen",
+        "sig": "d7c4d8e74c967038c10e587947c51154",
+        "signer": "442f3c6c65e3c125a149bb8572605fdf96617fb25d4aea01f5185bbbbd38abbc",
+        "size": 45232757,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.READ_MEDIA_IMAGES",
+            null
+          ],
+          [
+            "android.permission.READ_MEDIA_VIDEO",
+            null
+          ],
+          [
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            null
+          ],
+          [
+            "android.permission.MANAGE_MEDIA",
+            null
+          ],
+          [
+            "android.permission.SET_WALLPAPER",
+            null
+          ],
+          [
+            "android.permission.USE_BIOMETRIC",
+            null
+          ],
+          [
+            "android.permission.ACCESS_MEDIA_LOCATION",
+            null
+          ],
+          [
+            "android.permission.MANAGE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.REQUEST_INSTALL_PACKAGES",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.SCHEDULE_EXACT_ALARM",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            null
+          ],
+          [
+            "android.permission.RUN_USER_INITIATED_JOBS",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING",
+            null
+          ],
+          [
+            "com.subhashh.lumen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 16,
+        "versionName": "0.6.0-beta1"
+      },
+      {
+        "added": 1796013157000,
+        "apkName": "Lumen-0.5.1-arm64-v8a.apk",
+        "hash": "3e9f67c38b25a1ad835ada97070c376e9333a702f8e7e301336616fdcc83f338",
+        "hashType": "sha256",
+        "minSdkVersion": 30,
+        "nativecode": [
+          "arm64-v8a"
+        ],
+        "packageName": "com.subhashh.lumen",
+        "sig": "d7c4d8e74c967038c10e587947c51154",
+        "signer": "442f3c6c65e3c125a149bb8572605fdf96617fb25d4aea01f5185bbbbd38abbc",
+        "size": 64057943,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.READ_MEDIA_IMAGES",
+            null
+          ],
+          [
+            "android.permission.READ_MEDIA_VIDEO",
+            null
+          ],
+          [
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            null
+          ],
+          [
+            "android.permission.MANAGE_MEDIA",
+            null
+          ],
+          [
+            "android.permission.SET_WALLPAPER",
+            null
+          ],
+          [
+            "android.permission.USE_BIOMETRIC",
+            null
+          ],
+          [
+            "android.permission.ACCESS_MEDIA_LOCATION",
+            null
+          ],
+          [
+            "android.permission.MANAGE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.REQUEST_INSTALL_PACKAGES",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.SCHEDULE_EXACT_ALARM",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            null
+          ],
+          [
+            "android.permission.RUN_USER_INITIATED_JOBS",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING",
+            null
+          ],
+          [
+            "com.subhashh.lumen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 15,
+        "versionName": "0.5.1"
+      },
+      {
+        "added": 1796013158000,
+        "apkName": "Lumen-0.5.1-x86_64.apk",
+        "hash": "2a31da22820e30923d49833ab6b95c865f343aecfc8bf6a67ab2db3e8e52bcb9",
+        "hashType": "sha256",
+        "minSdkVersion": 30,
+        "nativecode": [
+          "x86_64"
+        ],
+        "packageName": "com.subhashh.lumen",
+        "sig": "d7c4d8e74c967038c10e587947c51154",
+        "signer": "442f3c6c65e3c125a149bb8572605fdf96617fb25d4aea01f5185bbbbd38abbc",
+        "size": 34542624,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.READ_MEDIA_IMAGES",
+            null
+          ],
+          [
+            "android.permission.READ_MEDIA_VIDEO",
+            null
+          ],
+          [
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            null
+          ],
+          [
+            "android.permission.MANAGE_MEDIA",
+            null
+          ],
+          [
+            "android.permission.SET_WALLPAPER",
+            null
+          ],
+          [
+            "android.permission.USE_BIOMETRIC",
+            null
+          ],
+          [
+            "android.permission.ACCESS_MEDIA_LOCATION",
+            null
+          ],
+          [
+            "android.permission.MANAGE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.REQUEST_INSTALL_PACKAGES",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.SCHEDULE_EXACT_ALARM",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            null
+          ],
+          [
+            "android.permission.RUN_USER_INITIATED_JOBS",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING",
+            null
+          ],
+          [
+            "com.subhashh.lumen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 15,
+        "versionName": "0.5.1"
+      }
+    ]
+  }
+}

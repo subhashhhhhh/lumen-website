@@ -3,7 +3,9 @@ import { env } from 'cloudflare:workers'
 
 export default createServerEntry({
   fetch(request) {
-    if (new URL(request.url).pathname.startsWith('/media/')) return serveMedia(request)
+    const path = new URL(request.url).pathname
+    if (path.startsWith('/media/')) return serveMedia(request)
+    if (path.startsWith('/fdroid/')) return serveFdroid(request, path)
     return handler.fetch(request)
   },
 })
@@ -44,6 +46,21 @@ async function serveMedia(request: Request): Promise<Response> {
     return slice(toCache, range)
   }
   return slice(asset, range)
+}
+
+/**
+ * Lumen's F-Droid repo (/fdroid/repo, built by lumen-fdroid/publish.sh). Only the signed index is
+ * deployed: an APK is the GitHub release's own file (Workers assets stop at 25 MiB), so its URL
+ * redirects there. Lumen-0.6.0-beta1-arm64-v8a.apk → releases/download/v0.6.0-beta1/<same name>.
+ */
+function serveFdroid(request: Request, path: string): Promise<Response> | Response {
+  const apk = /^\/fdroid\/(?:repo|archive)\/(Lumen-([0-9][0-9A-Za-z.-]*?)-(?:arm64-v8a|x86_64)\.apk)$/.exec(path)
+  if (apk) {
+    const [, name, version] = apk
+    return Response.redirect(`https://github.com/subhashhhhhh/Lumen/releases/download/v${version}/${name}`, 302)
+  }
+  if (path.endsWith('.apk')) return new Response('Not found', { status: 404 })
+  return env.ASSETS.fetch(request)
 }
 
 /** Cuts the requested range out of the full file, for when the edge cache isn't there (local preview). */
