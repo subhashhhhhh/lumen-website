@@ -4,7 +4,6 @@ import { Horizon } from '../components/horizon'
 import { Phone } from '../components/phone'
 import { useReveal } from '../components/reveal'
 import { ObtainiumBadge } from '../components/obtainium'
-import { FdroidButton } from '../components/fdroid'
 import { GITHUB_URL } from '../site'
 
 export const Route = createFileRoute('/')({
@@ -79,7 +78,6 @@ function Hero() {
               Download the APK
             </a>
             <ObtainiumBadge place="hero" />
-            <FdroidButton place="hero" ghost />
           </div>
           <p className="hero__meta reveal">Android 11+ · Apache 2.0 · No Google Play services</p>
         </div>
